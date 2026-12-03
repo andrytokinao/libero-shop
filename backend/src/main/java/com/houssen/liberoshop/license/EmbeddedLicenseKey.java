@@ -29,7 +29,7 @@ public final class EmbeddedLicenseKey {
      * Printed by {@code java -jar license-generator.jar keygen}.
      */
     private static final String PUBLIC_KEY_BASE64 =
-            "MCowBQYDK2VwAyEABy137vg4q5GHy/ccp7AK+nJFPfUymzR17qmbnmL7CHI=";
+            "MCowBQYDK2VwAyEABxrzppG/ZEUym/kVYLTIcSK+YTiT8g/Qte+rTmffYMg=";
 
     /** Ed25519: native to the JDK since 15, no security provider to install. */
     static final String ALGORITHM = "Ed25519";
