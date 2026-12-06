@@ -28,6 +28,11 @@ public class PrinterDiscoveryService {
     private static final Pattern THERMAL = Pattern.compile(
             "(?i)(\\bpos\\b|receipt|ticket|thermal|\\btm-|xprinter|\\bxp-?\\d|\\bstar\\b|bixolon|rongta|gprinter|"
                     + "\\b58\\s?mm|\\b80\\s?mm|esc/?pos)");
+    // Pseudo-imprimantes installées par Windows/Office : pas des périphériques physiques, on les
+    // exclut de la découverte. Les libellés varient selon la langue de l'OS (ex. "Envoyer à
+    // OneNote 16" en FR, "Send to OneNote 16" en EN), d'où des motifs plutôt que des égalités.
+    private static final Pattern VIRTUAL_SYSTEM_PRINTER = Pattern.compile(
+            "(?i)(onenote|^fax$|microsoft print to pdf|microsoft xps document writer)");
     // NB : les pseudo-imprimantes Windows/Office (OneNote, Fax, Print to PDF, XPS Writer...) ne
     // sont PAS filtrées ici. SystemPrinters.all() (seule source utilisée ci-dessous) les exclut
     // déjà pour toute l'application — voir sa Javadoc. Un filtre ici ferait doublon et risquerait
@@ -44,6 +49,7 @@ public class PrinterDiscoveryService {
         Set<String> known = registeredKeys();
         String osDefault = SystemPrinters.defaultService().map(PrintService::getName).orElse(null);
         return SystemPrinters.all().stream()
+                .filter(ps -> !VIRTUAL_SYSTEM_PRINTER.matcher(ps.getName()).find())
                 .map(ps -> {
                     PrinterType suggested = THERMAL.matcher(ps.getName()).find()
                             ? PrinterType.ESCPOS_RAW_SYSTEM : PrinterType.SYSTEM;
