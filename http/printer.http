@@ -93,3 +93,57 @@ Content-Type: application/json
 
 {}
 ###
+
+
+
+
+# curl 'http://10.66.66.22:8080/api/invoices?mine=true&todayOnly=true'
+#  -H 'User-Agent: Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:161.0) Gecko/20100101 Firefox/161.0'
+#  -H 'Accept: application/json, text/plain, */*'
+#  -H 'Accept-Language: fr,fr-FR;q=0.9,en-US;q=0.8,en;q=0.7'
+#  -H 'Accept-Encoding: gzip, deflate'
+#  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsInVpZCI6MSwidmVyIjoxLCJpc3MiOiJsaWJlcm8tc2hvcCIsImV4cCI6MTc5NjU5MzYwMSwiaWF0IjoxNzk2NTUwNDAxLCJqdGkiOiJhOTJkOTNjMC02ZGU4LTQ5M2UtOTIxOS03ZDY3MTlkNmVlNTQifQ.QWPaaIxAO_-lly2GnnwbWdu_1lSUgvkwu0asyaJfiHA'
+#  -H 'Connection: keep-alive'
+#  -H 'Referer: http://10.66.66.22:8080/caisse/ventes-du-jour'
+#  -H 'Priority: u=0'
+GET http://10.66.66.22:8080/api/invoices?mine=true&todayOnly=true
+User-Agent: Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:161.0) Gecko/20100101 Firefox/161.0
+Accept: application/json, text/plain, */*
+Accept-Language: fr,fr-FR;q=0.9,en-US;q=0.8,en;q=0.7
+Accept-Encoding: gzip, deflate
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsInVpZCI6MSwidmVyIjoxLCJpc3MiOiJsaWJlcm8tc2hvcCIsImV4cCI6MTc5NjU5MzYwMSwiaWF0IjoxNzk2NTUwNDAxLCJqdGkiOiJhOTJkOTNjMC02ZGU4LTQ5M2UtOTIxOS03ZDY3MTlkNmVlNTQifQ.QWPaaIxAO_-lly2GnnwbWdu_1lSUgvkwu0asyaJfiHA
+Connection: keep-alive
+Referer: http://10.66.66.22:8080/caisse/ventes-du-jour
+Priority: u=0
+
+###
+
+
+
+
+# curl 'http://10.66.66.22:8080/api/invoices/35/print'
+#  -X POST
+#  -H 'User-Agent: Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:161.0) Gecko/20100101 Firefox/161.0'
+#  -H 'Accept: application/json, text/plain, */*'
+#  -H 'Accept-Language: fr,fr-FR;q=0.9,en-US;q=0.8,en;q=0.7'
+#  -H 'Accept-Encoding: gzip, deflate'
+#  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsInVpZCI6MSwidmVyIjoxLCJpc3MiOiJsaWJlcm8tc2hvcCIsImV4cCI6MTc5NjU5MzYwMSwiaWF0IjoxNzk2NTUwNDAxLCJqdGkiOiJhOTJkOTNjMC02ZGU4LTQ5M2UtOTIxOS03ZDY3MTlkNmVlNTQifQ.QWPaaIxAO_-lly2GnnwbWdu_1lSUgvkwu0asyaJfiHA'
+#  -H 'Content-Type: application/json'
+#  -H 'Origin: http://10.66.66.22:8080'
+#  -H 'Connection: keep-alive'
+#  -H 'Referer: http://10.66.66.22:8080/caisse/ventes-du-jour'
+#  --data-raw '{}'
+GET http://10.66.66.22:8080/api/printers/discover
+User-Agent: Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:161.0) Gecko/20100101 Firefox/161.0
+Accept: application/json, text/plain, */*
+Accept-Language: fr,fr-FR;q=0.9,en-US;q=0.8,en;q=0.7
+Accept-Encoding: gzip, deflate
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsInVpZCI6MSwidmVyIjoxLCJpc3MiOiJsaWJlcm8tc2hvcCIsImV4cCI6MTc5NjU5MzYwMSwiaWF0IjoxNzk2NTUwNDAxLCJqdGkiOiJhOTJkOTNjMC02ZGU4LTQ5M2UtOTIxOS03ZDY3MTlkNmVlNTQifQ.QWPaaIxAO_-lly2GnnwbWdu_1lSUgvkwu0asyaJfiHA
+Origin: http://10.66.66.22:8080
+Connection: keep-alive
+Referer: http://10.66.66.22:8080/caisse/ventes-du-jour
+Content-Type: application/json
+
+{}
+
+###
