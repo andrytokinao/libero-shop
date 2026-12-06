@@ -3,6 +3,7 @@ package com.houssen.liberoshop.printer.service;
 import com.houssen.liberoshop.entity.*;
 import com.houssen.liberoshop.printer.driver.PrinterDriver;
 import com.houssen.liberoshop.printer.driver.PrinterRegistry;
+import com.houssen.liberoshop.printer.driver.SystemPrinters;
 import com.houssen.liberoshop.printer.dto.PrinterView;
 import com.houssen.liberoshop.printer.dto.RegisterPrinterRequest;
 import com.houssen.liberoshop.printer.dto.UpdatePrinterRequest;
@@ -149,6 +150,16 @@ public class PrinterManagementService {
         }
         if (r.port() != null && (r.port() < 1 || r.port() > 65535)) {
             throw new IllegalArgumentException("Port invalide : " + r.port());
+        }
+        // Un utilisateur peut taper n'importe quelle adresse à la main : on bloque ici aussi
+        // l'ajout manuel d'une pseudo-imprimante Windows/Office (OneNote, Fax, Print to PDF...),
+        // même si SystemPrinters.find() l'ignorerait de toute façon au moment d'imprimer — mieux
+        // vaut un message clair à l'ajout qu'un échec d'impression plus tard.
+        if ((r.type() == PrinterType.SYSTEM || r.type() == PrinterType.ESCPOS_RAW_SYSTEM)
+                && SystemPrinters.isVirtual(r.address())) {
+            throw new IllegalArgumentException(
+                    "« " + r.address() + " » est une imprimante virtuelle Windows (OneNote, Fax, PDF, XPS...), "
+                            + "elle ne peut pas être ajoutée");
         }
     }
 

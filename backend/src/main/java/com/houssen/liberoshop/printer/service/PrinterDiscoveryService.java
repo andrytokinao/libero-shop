@@ -28,6 +28,10 @@ public class PrinterDiscoveryService {
     private static final Pattern THERMAL = Pattern.compile(
             "(?i)(\\bpos\\b|receipt|ticket|thermal|\\btm-|xprinter|\\bxp-?\\d|\\bstar\\b|bixolon|rongta|gprinter|"
                     + "\\b58\\s?mm|\\b80\\s?mm|esc/?pos)");
+    // NB : les pseudo-imprimantes Windows/Office (OneNote, Fax, Print to PDF, XPS Writer...) ne
+    // sont PAS filtrées ici. SystemPrinters.all() (seule source utilisée ci-dessous) les exclut
+    // déjà pour toute l'application — voir sa Javadoc. Un filtre ici ferait doublon et risquerait
+    // de diverger si la liste change d'un seul côté.
 
     private final PrinterConfigRepository repository;
 
